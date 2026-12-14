@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "createcontraptionterminals",
+  "version": "${version}",
+  "name": "Create Contraption Terminals (unofficial Create Fly port)",
+  "description": "Allows Tom's Simple Storage Terminals to work on Create contraptions. Unofficial 26.3 Fabric port, made with AI.",
+  "authors": ["tom5454"],
+  "contact": {
+    "sources": "https://github.com/Lumaria-ports/CreateContraptionTerminals-unofficial-Create-Fly-port",
+    "issues": "https://github.com/Lumaria-ports/CreateContraptionTerminals-unofficial-Create-Fly-port/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/createcontraptionterminals/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.tom.createterminal.CreateTerminals"],
+    "client": ["com.tom.createterminal.client.CreateTerminalsClient"]
+  },
+  "mixins": ["cct.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3- <26.4-",
+    "fabric-api": "*",
+    "create": ">=6.0.9-3 <6.1.0",
+    "toms_storage": ">=2.12.2"
+  }
+}

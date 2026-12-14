@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "createcontraptionterminalstest",
+  "version": "1",
+  "entrypoints": { "fabric-gametest": ["com.tom.createterminal.test.TerminalTests"],
+    "fabric-client-gametest": ["com.tom.createterminal.test.TerminalClientTest"] }
+}

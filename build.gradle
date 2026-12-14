@@ -1,0 +1,67 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { url = "https://api.modrinth.com/maven" }
+    maven { url = "https://maven.fabricmc.net/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "maven.modrinth:create-fly:${project.create_fly_version}"
+    implementation "maven.modrinth:toms-storage:${project.toms_storage_version}"
+    // Tom's Storage config class extends a Cloth Config type; only needed to compile
+    compileOnly "maven.modrinth:cloth-config:26.3.159+fabric"
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") { expand "version": version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+tasks.named('jar') { from 'LICENSE' }
+
+tasks.register('printCp') {
+    doLast { println "CP=" + sourceSets.main.compileClasspath.asPath }
+}
+
+// In-game checks on a headless GameTest server and a test client. Not part of the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        createcontraptionterminals { sourceSet sourceSets.main }
+        createcontraptionterminalstest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric.debug.disableModShuffle=true"
+            runDir "build/gametest"
+        }
+        clientGametest {
+            client()
+            source sourceSets.gametest
+            vmArg "-Dfabric.client.gametest"
+            vmArg "-Dfabric.debug.disableModShuffle=true"
+            runDir "build/clientgametest"
+        }
+    }
+}
